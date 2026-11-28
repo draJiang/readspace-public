@@ -4,6 +4,9 @@ const navItems = {
   '/': {
     name: 'home',
   },
+  '/pricing': {
+    name: 'pricing',
+  },
 }
 
 export function Navbar() {

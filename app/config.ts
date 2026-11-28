@@ -29,6 +29,12 @@ export const site = {
   ],
 } as const
 
+/** Creem checkout for the Quipu lifetime license. */
+export const QUIPU_CHECKOUT_URL =
+  'https://www.creem.io/payment/prod_KD57MX1tfhAaMjIOe898N'
+
+export const QUIPU_SUPPORT_EMAIL = 'jzlong666@gmail.com'
+
 export const siteGithubUrl = `https://github.com/${READSPACE_GITHUB.owner}/${READSPACE_GITHUB.repo}`
 
 export const readspaceReleasesUrl = `https://github.com/${READSPACE_GITHUB.owner}/${READSPACE_GITHUB.repo}/releases`
