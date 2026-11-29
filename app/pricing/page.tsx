@@ -54,14 +54,8 @@ export default function Page() {
         </h2>
         <ol className="list-decimal space-y-2 pl-5 text-neutral-800 marker:text-neutral-500 dark:text-neutral-200 dark:marker:text-neutral-400">
           <li>Your license key will be sent to the email address you entered at checkout.</li>
-          <li>
-            Download <code className="font-mono text-[0.95em]">Quipu.license</code> from the
-            email.
-          </li>
-          <li>
-            Open Quipu and select <code className="font-mono text-[0.95em]">Quipu.license</code>{' '}
-            to activate.
-          </li>
+          <li>Copy the license key from the email.</li>
+          <li>Open Quipu and enter your license key to activate.</li>
         </ol>
       </section>
 
