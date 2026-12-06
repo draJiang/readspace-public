@@ -1,7 +1,12 @@
 import { ZoomableImage } from 'app/components/zoomable-image'
+import { AutoplayVideo } from 'app/components/autoplay-video'
 import { homeSections, type HomeMedia, type HomeSection } from 'app/home/content'
 
 function Media({ media }: { media: HomeMedia }) {
+  if (media.type === 'video' && media.autoplay) {
+    return <AutoplayVideo src={media.src} poster={media.poster} />
+  }
+
   if (media.type === 'video') {
     return (
       <video

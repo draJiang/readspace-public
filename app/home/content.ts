@@ -8,6 +8,8 @@ export type HomeMedia =
       type: 'video'
       src: string
       poster?: string
+      /** Muted loop; plays only while in viewport. */
+      autoplay?: boolean
     }
 
 export type HomeSection = {
@@ -22,12 +24,13 @@ export type HomeSection = {
 export const homeSections: HomeSection[] = [
   {
     media: {
-      type: 'image',
-      src: '/media/quipu-workspace.png',
-      alt: 'Quipu workspace with an EPUB reader alongside a whiteboard canvas of highlights and notes',
+      type: 'video',
+      src: '/media/quipu-workspace.mp4',
+      poster: '/media/quipu-workspace-poster.jpg',
+      autoplay: true,
     },
     description:
-      'Read EPUBs, highlight passages, and organize your ideas on a whiteboard—bringing in your existing knowledge to build deeper understanding.',
+      'Read EPUBs and PDFs, highlight passages, and organize your ideas on a whiteboard—bringing in your existing knowledge to build deeper understanding.',
   },
   {
     media: {
