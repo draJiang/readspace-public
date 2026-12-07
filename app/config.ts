@@ -1,7 +1,7 @@
 /**
  * Quipu installation packages are published on GitHub Releases.
  * The nav Download link hits /download, which resolves releases/latest
- * on each click (versioned assets such as readspace-macos-<version>.dmg).
+ * on each click (versioned assets such as Quipu-macos-<version>.dmg).
  */
 export const READSPACE_GITHUB = {
   owner: 'draJiang',

@@ -42,18 +42,27 @@ export function installerCandidates(
   platform: DesktopPlatform | null,
   version: string,
 ): string[] {
-  const dmg = `readspace-macos-${version}.dmg`
+  const dmg = `Quipu-macos-${version}.dmg`
+  const legacyDmg = `readspace-macos-${version}.dmg`
   if (platform === 'windows') {
     return [
+      `Quipu-windows-${version}.zip`,
+      `Quipu-windows-${version}.msi`,
       `readspace-windows-${version}.zip`,
       `readspace-windows-${version}.msi`,
       dmg,
+      legacyDmg,
     ]
   }
   if (platform === 'linux') {
-    return [`readspace-linux-${version}.AppImage`, dmg]
+    return [
+      `Quipu-linux-${version}.AppImage`,
+      `readspace-linux-${version}.AppImage`,
+      dmg,
+      legacyDmg,
+    ]
   }
-  return [dmg]
+  return [dmg, legacyDmg]
 }
 
 export function pickInstallableAsset(
