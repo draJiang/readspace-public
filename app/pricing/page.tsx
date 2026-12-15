@@ -13,7 +13,7 @@ import { QUIPU_CHECKOUT_URL, QUIPU_SUPPORT_EMAIL } from 'app/config'
 export const metadata: Metadata = {
   title: 'Pricing',
   description:
-    'Buy a Quipu lifetime license for $9.99 with a 7-day money-back guarantee. See how to activate your license and how to get support.',
+    'Buy a Quipu lifetime license for $9 with a 7-day money-back guarantee. See how to activate your license and how to get support.',
 }
 
 export default function Page() {
@@ -25,7 +25,7 @@ export default function Page() {
             <BadgeCheckIcon className="mt-0.5 size-4 shrink-0" />
             <div className="min-w-0">
               <AlertTitle className="flex flex-wrap items-baseline gap-x-2">
-                <span className="text-base font-semibold tracking-tight">$9.99</span>
+                <span className="text-base font-semibold tracking-tight">$9</span>
                 <span>Lifetime License.</span>
               </AlertTitle>
               <AlertDescription>
