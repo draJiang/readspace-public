@@ -50,4 +50,4 @@ export function releaseAssetDownloadUrl(tag: string, filename: string): string {
 }
 
 export const QUIPU_DEMO_URL =
-  process.env.NEXT_PUBLIC_DEMO_URL || 'https://demo.quipu.app'
+  process.env.NEXT_PUBLIC_DEMO_URL || 'https://quipudemo.vercel.app'
