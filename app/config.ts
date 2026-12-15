@@ -48,3 +48,6 @@ export const READSPACE_DOWNLOAD_URL_OVERRIDE =
 export function releaseAssetDownloadUrl(tag: string, filename: string): string {
   return `https://github.com/${READSPACE_GITHUB.owner}/${READSPACE_GITHUB.repo}/releases/download/${encodeURIComponent(tag)}/${encodeURIComponent(filename)}`
 }
+
+export const QUIPU_DEMO_URL =
+  process.env.NEXT_PUBLIC_DEMO_URL || 'https://quipudemo.vercel.app'

@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import { HomeSections } from 'app/components/home-sections'
-import { site } from 'app/config'
+import { QuipuDemoEmbed } from 'app/components/quipu-demo-embed'
+import { QUIPU_DEMO_URL, site } from 'app/config'
 
 export default function Page() {
   return (
@@ -21,6 +22,7 @@ export default function Page() {
       <p className="mb-8 text-neutral-800 dark:text-neutral-200">
         Quipu is a tool for thought that helps you build a deeper understanding of the knowledge you explore.
       </p>
+      <QuipuDemoEmbed src={QUIPU_DEMO_URL} />
       <HomeSections />
     </section>
   )
