@@ -1,4 +1,4 @@
-import { getBlogPosts } from 'app/blog/utils'
+import { getBlogPosts } from 'app/(site)/blog/utils'
 import { siteUrl } from 'app/config'
 
 export const baseUrl = siteUrl

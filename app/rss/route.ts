@@ -1,5 +1,5 @@
 import { baseUrl } from 'app/sitemap'
-import { getBlogPosts } from 'app/blog/utils'
+import { getBlogPosts } from 'app/(site)/blog/utils'
 import { site } from 'app/config'
 
 export async function GET() {
