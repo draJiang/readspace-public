@@ -48,6 +48,10 @@
 }
 
 :root {
+  --site-width: 80rem;
+  --site-gutter: clamp(1rem, 3vw, 2rem);
+  --reading-width: 65ch;
+  --header-height: 4rem;
   --background: #ffffff;
   --foreground: #0a0a0a;
   --card: #ffffff;
@@ -107,96 +111,146 @@
   }
 }
 
-html {
-  min-width: 360px;
+body {
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), sans-serif;
 }
 
-.prose .anchor {
-  @apply absolute invisible no-underline;
-
-  margin-left: -1em;
-  padding-right: 0.5em;
-  width: 80%;
-  max-width: 700px;
-  cursor: pointer;
+.site-container {
+  width: 100%;
+  max-width: var(--site-width);
+  margin-inline: auto;
+  padding-inline: var(--site-gutter);
 }
 
-.anchor:hover {
-  @apply visible;
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--border);
+  background: var(--background);
 }
 
-.prose a {
-  @apply underline transition-all decoration-neutral-400 dark:decoration-neutral-600 underline-offset-2 decoration-[0.1em];
+.site-main {
+  flex: 1;
+  min-width: 0;
+  padding-block: clamp(2rem, 5vw, 4rem);
 }
 
-.prose .anchor:after {
-  @apply text-neutral-300 dark:text-neutral-700;
-  content: '#';
+.reading-column {
+  width: 100%;
+  max-width: var(--reading-width);
+  margin-inline: auto;
+  overflow-wrap: anywhere;
 }
 
-.prose *:hover > .anchor {
-  @apply visible;
-}
-
-.prose pre {
-  @apply bg-neutral-50 dark:bg-neutral-900 rounded-lg overflow-x-auto border border-neutral-200 dark:border-neutral-900 py-2 px-3 text-sm;
-}
-
-.prose code {
-  @apply px-1 py-0.5 rounded-lg;
-}
-
-.prose pre code {
-  @apply p-0;
-  border: initial;
-  line-height: 1.5;
-}
-
-.prose code span {
-  @apply font-medium;
-}
-
-.prose img {
-  /* Don't apply styles to next/image */
-  @apply m-0;
-}
-
-.prose p {
-  @apply my-4 text-neutral-800 dark:text-neutral-200;
-}
-
+.page-title,
 .prose h1 {
-  @apply text-4xl font-medium tracking-tight mt-6 mb-2;
+  @apply text-3xl font-semibold tracking-tight text-foreground sm:text-4xl;
+  text-wrap: balance;
+}
+
+.prose {
+  @apply leading-7 text-foreground;
+  overflow-wrap: anywhere;
+}
+
+.prose h2,
+.prose h3,
+.prose h4 {
+  scroll-margin-top: calc(var(--header-height) + 1rem);
 }
 
 .prose h2 {
-  @apply text-xl font-medium tracking-tight mt-6 mb-2;
+  @apply mt-10 border-b border-border pb-2 text-2xl font-semibold tracking-tight;
 }
 
 .prose h3 {
-  @apply text-xl font-medium tracking-tight mt-6 mb-2;
+  @apply mt-8 text-xl font-semibold tracking-tight;
 }
 
 .prose h4 {
-  @apply text-lg font-medium tracking-tight mt-6 mb-2;
+  @apply mt-6 text-lg font-semibold tracking-tight;
 }
 
-.prose strong {
-  @apply font-medium;
+.prose a {
+  @apply font-medium text-primary underline underline-offset-4;
+}
+
+.prose .anchor {
+  position: absolute;
+  margin-inline-start: -0.85em;
+  opacity: 0;
+  text-decoration: none;
+}
+
+.prose .anchor:after {
+  content: '#';
+}
+
+.prose :is(h1, h2, h3, h4, h5, h6):hover > .anchor,
+.prose .anchor:focus-visible {
+  opacity: 1;
+}
+
+.prose p,
+.prose ul,
+.prose ol,
+.prose blockquote,
+.prose pre,
+.prose table {
+  margin-block: 1.25rem;
 }
 
 .prose ul {
-  @apply list-disc pl-6;
+  @apply list-disc ps-6;
 }
 
 .prose ol {
-  @apply list-decimal pl-6;
+  @apply list-decimal ps-6;
+}
+
+.prose li + li {
+  margin-top: 0.375rem;
+}
+
+.prose li p,
+.prose li ul,
+.prose li ol {
+  margin-block: 0.375rem;
+}
+
+.prose blockquote {
+  @apply border-s-2 border-border ps-6 italic;
+}
+
+.prose pre {
+  @apply overflow-x-auto rounded-md border border-border bg-muted p-4 text-sm;
+}
+
+.prose code {
+  @apply rounded-sm bg-muted px-1 py-0.5 text-sm font-medium;
+  font-family: var(--font-geist-mono), monospace;
+}
+
+.prose pre code {
+  @apply bg-transparent p-0;
+}
+
+.prose img {
+  @apply max-w-full rounded-md;
 }
 
 .prose > :first-child {
-  /* Override removing top margin, causing layout shift */
-  margin-top: 1.25em !important;
-  margin-bottom: 1.25em !important;
+  margin-top: 0;
+}
+
+.prose > :last-child {
+  margin-bottom: 0;
 }
 
 pre::-webkit-scrollbar {

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <article className="prose">
+    <article className="reading-column prose">
       <h1>Privacy Policy</h1>
       <p>Last updated: December 17, 2026</p>
       <p>

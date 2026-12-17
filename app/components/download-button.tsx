@@ -1,6 +1,6 @@
 'use client'
 
-import { Download } from 'lucide-react'
+import { Button } from './ui/button'
 
 declare global {
   interface Window {
@@ -32,14 +32,15 @@ export function DownloadButton({ location }: { location: DownloadLocation }) {
   }
 
   return (
-    <a
-      href="/download"
-      onClick={handleClick}
-      data-gtm-event="download_click"
-      data-location={location}
-      className="inline-flex items-center gap-1.5 shrink-0 transition-all hover:text-neutral-800 dark:hover:text-neutral-200 border border-neutral-300 dark:border-neutral-700 rounded-md py-1 px-2.5 m-1 text-sm tracking-tight"
-    >
-      <Download size={14} aria-hidden="true" /> Download
-    </a>
+    <Button asChild variant="outline" size="sm" className="px-2 text-xs sm:px-3 sm:text-sm">
+      <a
+        href="/download"
+        onClick={handleClick}
+        data-gtm-event="download_click"
+        data-location={location}
+      >
+         Download
+      </a>
+    </Button>
   )
 }

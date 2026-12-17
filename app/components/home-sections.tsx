@@ -25,9 +25,11 @@ function Media({ media }: { media: HomeMedia }) {
 
 function Section({ section }: { section: HomeSection }) {
   return (
-    <article className="flex flex-col gap-3">
-      <Media media={section.media} />
-      <p className="text-neutral-800 dark:text-neutral-200 whitespace-pre-wrap">
+    <article className="flex min-w-0 flex-col gap-4">
+      <div className="overflow-hidden rounded-lg border border-border">
+        <Media media={section.media} />
+      </div>
+      <p className="max-w-[var(--reading-width)] whitespace-pre-wrap leading-7 text-muted-foreground">
         {section.description}
       </p>
     </article>
@@ -36,7 +38,7 @@ function Section({ section }: { section: HomeSection }) {
 
 export function HomeSections() {
   return (
-    <div className="flex flex-col gap-12">
+    <div className="mt-12 grid gap-x-6 gap-y-10 md:grid-cols-2 md:mt-16">
       {homeSections.map((section, index) => (
         <Section key={`${section.media.src}-${index}`} section={section} />
       ))}

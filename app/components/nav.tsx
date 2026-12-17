@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { Button } from './ui/button'
 import { DownloadButton } from './download-button'
 
 const navItems = [
@@ -15,24 +16,30 @@ export function Navbar() {
   const pathname = usePathname()
 
   return (
-    <header className="site-header -ml-[8px] mb-16 tracking-tight">
+    <header className="site-header">
       <nav
         aria-label="Main navigation"
-        className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 w-full"
+        className="site-container flex min-h-16 items-center justify-between gap-1"
         id="nav"
       >
-        <div className="flex flex-wrap min-w-0">
+        <div className="flex min-w-0 flex-wrap items-center gap-0.5">
           {navItems.map(({ href, label }) => {
             const active = pathname === href || (href !== '/' && pathname.startsWith(`${href}/`))
             return (
-              <Link
+              <Button
                 key={href}
-                href={href}
-                aria-current={active ? (pathname === href ? 'page' : 'location') : undefined}
-                className="site-nav-link transition-colors hover:text-neutral-800 dark:hover:text-neutral-200 py-1 px-2 m-1"
+                variant={active ? 'secondary' : 'ghost'}
+                size="sm"
+                asChild
+                className="px-1.5 text-xs sm:px-2.5 sm:text-sm"
               >
-                {label}
-              </Link>
+                <Link
+                  href={href}
+                  aria-current={active ? (pathname === href ? 'page' : 'location') : undefined}
+                >
+                  {label}
+                </Link>
+              </Button>
             )
           })}
         </div>

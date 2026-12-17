@@ -50,4 +50,13 @@ export const homeSections: HomeSection[] = [
     description:
       'Built around Obsidian\'s "file over app" philosophy—all your data is stored locally in open formats like Markdown, so it works seamlessly alongside Obsidian.\n\nNo data tracking. AI is off by default and only enabled when you provide your own API key.',
   },
+  {
+    media: {
+      type: 'video',
+      src: '/media/quipu-card-projection.mp4',
+      poster: '/media/quipu-card-projection-poster.jpg',
+    },
+    description:
+      'Spread out your references like papers on a desk. Project a note, highlight, or the current book page from Quipu to a browser on another device on the same local network. Keep your references in view while you write, with fewer window switches.',
+  },
 ]

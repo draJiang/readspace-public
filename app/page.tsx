@@ -1,26 +1,15 @@
-import Image from 'next/image'
 import { HomeSections } from 'app/components/home-sections'
-import { site } from 'app/config'
+import { QuipuDemoEmbed } from 'app/components/quipu-demo-embed'
+import { QUIPU_DEMO_URL } from 'app/config'
 
 export default function Page() {
   return (
     <section>
-      <h1 className="mb-4 flex items-center gap-3 text-2xl font-semibold tracking-tighter">
-        <Image
-          src="/quipu.svg"
-          alt=""
-          aria-hidden="true"
-          width={32}
-          height={32}
-          className="size-8 rounded-lg border border-black/5 dark:border-white/10 shadow-xs"
-          priority
-          unoptimized
-        />
-        <span>{site.name}</span>
-      </h1>
-      <p className="mb-8 text-neutral-800 dark:text-neutral-200">
-        Quipu is a tool for thought that helps you build a deeper understanding of the knowledge you explore.
+      <h1 className="page-title mb-4 text-center">A space to think.</h1>
+      <p className="mx-auto mb-10 max-w-[54ch] text-balance text-center text-lg leading-7 text-muted-foreground">
+        Read, connect ideas, and deepen your understanding in a flexible workspace built for thinking.
       </p>
+      <QuipuDemoEmbed src={QUIPU_DEMO_URL} />
       <HomeSections />
     </section>
   )

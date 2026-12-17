@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <div className="flex flex-col gap-16">
+    <div className="reading-column flex flex-col gap-12 sm:gap-16">
       <section aria-label="Pricing">
         <Alert className="flex flex-col items-stretch gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex min-w-0 gap-2.5">
