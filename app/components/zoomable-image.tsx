@@ -1,6 +1,7 @@
 'use client'
 
 import { XIcon } from 'lucide-react'
+import type { ImagePreviewMessages } from 'app/home/messages'
 
 import { Button } from 'app/components/ui/button'
 import {
@@ -15,18 +16,18 @@ import {
 export function ZoomableImage({
   src,
   alt = '',
+  labels,
 }: {
   src: string
   alt?: string
+  labels: ImagePreviewMessages
 }) {
-  const title = alt || 'Image preview'
-
   return (
     <Dialog>
       <DialogTrigger asChild>
         <button
           type="button"
-          aria-label={alt ? `Enlarge image: ${alt}` : 'Enlarge image'}
+          aria-label={alt ? `${labels.open}: ${alt}` : labels.open}
           className="block w-full cursor-zoom-in rounded-lg border-0 bg-transparent p-0 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
           <img
@@ -45,10 +46,9 @@ export function ZoomableImage({
           event.preventDefault()
         }}
       >
-        <DialogTitle className="sr-only">{title}</DialogTitle>
+        <DialogTitle className="sr-only">{alt || labels.title}</DialogTitle>
         <DialogDescription className="sr-only">
-          Enlarged view of the image. Press Escape or use the close button to
-          return.
+          {labels.description}
         </DialogDescription>
         <div className="h-full w-full max-sm:overflow-x-auto max-sm:overflow-y-hidden max-sm:overscroll-contain sm:h-auto sm:w-auto">
           <img
@@ -57,7 +57,7 @@ export function ZoomableImage({
             className="block h-full w-auto max-w-none sm:hidden"
           />
           <DialogClose
-            aria-label="Close enlarged image"
+            aria-label={labels.closeImage}
             className="hidden cursor-zoom-out border-0 bg-transparent p-0 sm:block"
           >
             <img
@@ -71,7 +71,7 @@ export function ZoomableImage({
           <Button
             variant="outline"
             size="icon"
-            aria-label="Close"
+            aria-label={labels.close}
             className="absolute top-3 right-3 z-10 size-11 rounded-full border-black/10 bg-white/95 text-neutral-900 shadow-md hover:bg-white dark:border-white/20 dark:bg-neutral-950/95 dark:text-white dark:hover:bg-neutral-900"
           >
             <XIcon className="size-5" />

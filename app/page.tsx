@@ -1,10 +1,31 @@
+import type { Metadata, ResolvingMetadata } from 'next'
 import Image from 'next/image'
 import { HomeSections } from 'app/components/home-sections'
 import { site } from 'app/config'
+import { messages } from 'app/home/messages'
+import { getRequestLocale } from 'app/lib/request-locale'
 
-export default function Page() {
+export async function generateMetadata(
+  _props: unknown,
+  parent: ResolvingMetadata
+): Promise<Metadata> {
+  const locale = await getRequestLocale()
+  if (locale === 'en') return {}
+
+  const { description, openGraphLocale } = messages[locale]
+  const { openGraph, twitter } = await parent
+  return {
+    description,
+    openGraph: { ...openGraph, description, locale: openGraphLocale },
+    twitter: { ...twitter, description },
+  }
+}
+
+export default async function Page() {
+  const locale = await getRequestLocale()
+
   return (
-    <section>
+    <section lang={locale}>
       <h1 className="mb-4 flex items-center gap-3 text-2xl font-semibold tracking-tighter">
         <Image
           src="/quipu.svg"
@@ -19,9 +40,9 @@ export default function Page() {
         <span>{site.name}</span>
       </h1>
       <p className="mb-8 text-neutral-800 dark:text-neutral-200">
-        Quipu is a tool for thought that helps you build a deeper understanding of the knowledge you explore.
+        {messages[locale].intro}
       </p>
-      <HomeSections />
+      <HomeSections locale={locale} />
     </section>
   )
 }

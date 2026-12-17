@@ -11,7 +11,7 @@ declare global {
 
 export type DownloadLocation = 'nav' | 'footer'
 
-export function DownloadButton({ location }: { location: DownloadLocation }) {
+export function DownloadButton({ location, label }: { location: DownloadLocation; label: string }) {
   const handleClick = () => {
     if (typeof window === 'undefined') return
 
@@ -39,7 +39,7 @@ export function DownloadButton({ location }: { location: DownloadLocation }) {
       data-location={location}
       className="inline-flex items-center gap-1.5 shrink-0 transition-all hover:text-neutral-800 dark:hover:text-neutral-200 border border-neutral-300 dark:border-neutral-700 rounded-md py-1 px-2.5 m-1 text-sm tracking-tight"
     >
-      <Download size={14} aria-hidden="true" /> Download
+      <Download size={14} aria-hidden="true" /> {label}
     </a>
   )
 }
