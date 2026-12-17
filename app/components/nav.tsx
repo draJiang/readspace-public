@@ -2,28 +2,35 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import type { messages } from 'app/home/messages'
 import { Button } from './ui/button'
 import { DownloadButton } from './download-button'
 
 const navItems = [
-  { href: '/', label: 'Home' },
-  { href: '/docs', label: 'Docs' },
-  { href: '/changelog', label: 'Changelog' },
-  { href: '/pricing', label: 'Pricing' },
-]
+  { href: '/', key: 'home' },
+  { href: '/docs', key: 'docs' },
+  { href: '/changelog', key: 'changelog' },
+  { href: '/pricing', key: 'pricing' },
+] as const
 
-export function Navbar() {
+export function Navbar({
+  labels,
+  downloadLabel,
+}: {
+  labels: (typeof messages)['en']['nav']
+  downloadLabel: string
+}) {
   const pathname = usePathname()
 
   return (
     <header className="site-header">
       <nav
-        aria-label="Main navigation"
+        aria-label={labels.label}
         className="site-container flex min-h-16 items-center justify-between gap-1"
         id="nav"
       >
         <div className="flex min-w-0 flex-wrap items-center gap-0.5">
-          {navItems.map(({ href, label }) => {
+          {navItems.map(({ href, key }) => {
             const active = pathname === href || (href !== '/' && pathname.startsWith(`${href}/`))
             return (
               <Button
@@ -37,13 +44,13 @@ export function Navbar() {
                   href={href}
                   aria-current={active ? (pathname === href ? 'page' : 'location') : undefined}
                 >
-                  {label}
+                  {labels[key]}
                 </Link>
               </Button>
             )
           })}
         </div>
-        <DownloadButton location="nav" />
+        <DownloadButton location="nav" label={downloadLabel} />
       </nav>
     </header>
   )

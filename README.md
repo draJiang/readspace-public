@@ -17,13 +17,17 @@ https://portfolio-blog-starter.vercel.app
 
 ## Configure the homepage
 
-Edit `app/home/content.ts`. Each item is one media block (image or video) plus a `description`, rendered top-to-bottom on `/`.
+Edit `app/home/content.ts`. Each item is one media block (image or video) plus a localized `description`, rendered top-to-bottom on `/`. Provide English, Simplified Chinese, and Traditional Chinese (Taiwan) for captions and image descriptions.
 
 ```ts
 export const homeSections = [
   {
-    media: { type: 'image', src: '/media/shot.jpg', alt: 'Project shot' },
-    description: 'A short caption for this piece.',
+    media: {
+      type: 'image',
+      src: '/media/shot.jpg',
+      alt: { en: 'Project shot', 'zh-CN': '项目截图', 'zh-TW': '專案截圖' },
+    },
+    description: { en: 'A project screenshot.', 'zh-CN': '一张项目截图。', 'zh-TW': '一張專案截圖。' },
   },
   {
     media: {
@@ -31,7 +35,7 @@ export const homeSections = [
       src: '/media/demo.mp4',
       poster: '/media/demo-poster.jpg',
     },
-    description: 'Optional poster frame + description under the video.',
+    description: { en: 'A product demo.', 'zh-CN': '产品演示。', 'zh-TW': '產品示範。' },
   },
 ]
 ```

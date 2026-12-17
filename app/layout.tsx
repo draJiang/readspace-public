@@ -8,6 +8,8 @@ import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import Footer from './components/footer'
 import { site, siteUrl } from './config'
+import { messages } from './home/messages'
+import { getRequestLocale } from './lib/request-locale'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -55,17 +57,20 @@ export const metadata: Metadata = {
   },
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
+  const locale = await getRequestLocale()
+  const copy = messages[locale]
+
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+    <html lang={locale} className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <body className="antialiased">
-        <Navbar />
-        <main className="site-container site-main">{children}</main>
-        <Footer />
+        <Navbar labels={copy.nav} downloadLabel={copy.download} />
+        <main className="site-container site-main"><div lang="en" className="contents">{children}</div></main>
+        <Footer locale={locale} />
         <Analytics />
         <SpeedInsights />
         <Script id="google-analytics" strategy="afterInteractive">

@@ -11,7 +11,7 @@ declare global {
 
 export type DownloadLocation = 'nav' | 'footer'
 
-export function DownloadButton({ location }: { location: DownloadLocation }) {
+export function DownloadButton({ location, label }: { location: DownloadLocation; label: string }) {
   const handleClick = () => {
     if (typeof window === 'undefined') return
 
@@ -39,7 +39,7 @@ export function DownloadButton({ location }: { location: DownloadLocation }) {
         data-gtm-event="download_click"
         data-location={location}
       >
-         Download
+         {label}
       </a>
     </Button>
   )
