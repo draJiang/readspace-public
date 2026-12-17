@@ -1,5 +1,6 @@
 import { getBlogPosts } from 'app/blog/utils'
 import { siteUrl } from 'app/config'
+import { knowledge } from 'app/lib/knowledge'
 
 export const baseUrl = siteUrl
 
@@ -14,5 +15,9 @@ export default async function sitemap() {
     lastModified: new Date().toISOString().split('T')[0],
   }))
 
-  return [...routes, ...blogs]
+  const knowledgePages = Object.values(knowledge).flatMap((source) =>
+    source.getPages().map((page) => ({ url: new URL(page.url, baseUrl).href }))
+  )
+
+  return [...routes, ...blogs, ...knowledgePages]
 }

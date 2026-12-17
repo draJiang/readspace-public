@@ -63,3 +63,12 @@ pnpm dev
 ```
 
 Deploy it to the cloud with [Vercel](https://vercel.com/templates) ([Documentation](https://nextjs.org/docs/app/building-your-application/deploying)).
+
+## Docs and changelog
+
+The global navigation links to two Fumadocs MDX collections:
+
+- `content/docs/` contains the product guides. Each MDX file needs a `title` in its frontmatter. Add a `description` for the page introduction and use level-two headings for the on-page contents. Edit `content/docs/meta.json` to group and order sidebar entries.
+- `content/changelog/` contains the release notes. Add a versioned MDX file such as `v0.6.3.mdx` and update the latest release link in `index.mdx`. The sidebar lists release filenames in reverse natural order.
+
+Use pnpm 8 with the repository lockfile. Run `pnpm dev` and visit `/docs` and `/changelog`. Run `pnpm build` to check MDX compilation and route generation before publishing.
