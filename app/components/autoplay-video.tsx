@@ -26,7 +26,7 @@ export function AutoplayVideo({ src, poster }: { src: string; poster?: string })
   return (
     <video
       ref={ref}
-      className="w-full h-auto"
+      className="block size-full object-contain"
       src={src}
       poster={poster}
       muted

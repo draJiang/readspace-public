@@ -16,6 +16,7 @@ export type HomeMedia =
 
 export type HomeSection = {
   media: HomeMedia
+  title: Record<Locale, string>
   description: Record<Locale, string>
 }
 
@@ -25,11 +26,19 @@ export type HomeSection = {
  */
 export const homeSections: HomeSection[] = [
   {
+    title: {
+      en: 'Read and Organize Your Ideas',
+      'zh-CN': '阅读并整理思路',
+      'zh-TW': '閱讀並整理想法',
+    },
     media: {
-      type: 'video',
-      src: '/media/quipu-workspace.mp4',
-      poster: '/media/quipu-workspace-poster.jpg',
-      autoplay: true,
+      type: 'image',
+      src: '/media/quipu-workspace-poster.jpg',
+      alt: {
+        en: 'Quipu whiteboard alongside a highlighted PDF',
+        'zh-CN': 'Quipu 白板与带高亮的 PDF 并排显示',
+        'zh-TW': 'Quipu 白板與帶有標註的 PDF 並排顯示',
+      },
     },
     description: {
       en: 'Read EPUBs and PDFs, highlight passages, and organize your ideas on a whiteboard—bringing in your existing knowledge to build deeper understanding.',
@@ -38,6 +47,11 @@ export const homeSections: HomeSection[] = [
     },
   },
   {
+    title: {
+      en: 'Sync with Your E-reader',
+      'zh-CN': '与电子阅读器同步',
+      'zh-TW': '與電子書閱讀器同步',
+    },
     media: {
       type: 'video',
       src: '/media/boox-sync.mp4',
@@ -50,6 +64,11 @@ export const homeSections: HomeSection[] = [
     },
   },
   {
+    title: {
+      en: 'Keep Your Files Local',
+      'zh-CN': '将文件保存在本地',
+      'zh-TW': '將檔案儲存在本機',
+    },
     media: {
       type: 'image',
       src: '/media/quipu-local-files.png',
@@ -66,6 +85,11 @@ export const homeSections: HomeSection[] = [
     },
   },
   {
+    title: {
+      en: 'Project Your References',
+      'zh-CN': '将参考资料投到另一台设备',
+      'zh-TW': '將參考資料投放到另一台裝置',
+    },
     media: {
       type: 'video',
       src: '/media/quipu-card-projection.mp4',

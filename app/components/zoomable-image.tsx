@@ -28,10 +28,10 @@ export function ZoomableImage({
         <button
           type="button"
           aria-label={alt ? `${labels.open}: ${alt}` : labels.open}
-          className="block w-full cursor-zoom-in rounded-lg border-0 bg-transparent p-0 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          className="block size-full cursor-zoom-in rounded-lg border-0 bg-transparent p-0 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
         >
           <img
-            className="block h-auto w-full"
+            className="block size-full object-contain"
             src={src}
             alt=""
             loading="lazy"
