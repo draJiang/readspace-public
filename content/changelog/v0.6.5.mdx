@@ -1,0 +1,29 @@
+---
+title: Quipu 0.6.5
+description: December 23, 2026
+---
+
+## Board and editor
+
+- Drag a text card onto a note or another text card to embed its original blocks with fresh block IDs.
+- Drag blocks out of text cards to create standalone text cards without inserting mention links.
+- Added drag alignment and equal spacing snap guides when moving cards on the board.
+- Marquee selection now automatically pans the canvas near viewport edges.
+- Added **Add to AI Chat** to the text card menu with formatted blockquote citations.
+- Semi-transparent block drag previews now include nested children, and dragged text card previews match the landed card's styling and height.
+
+## Books and reliability
+
+- Rename EPUB and PDF books directly from the window titlebar, syncing companion `.md` files and indexes.
+- Preserve sidecar indexes and skip evicted iCloud books on startup, and guard book renaming against dataless index and companion files.
+- Rebind highlights and Space cards across book ID changes sharing the same fingerprint.
+- Added a **Choose library folder** recovery action on startup load errors.
+- Matched inactive highlight note preview font size to the active editor.
+
+## macOS
+
+- Fixed an issue where the main `WKWebView` could shrink into the top-left quadrant during Split View, fullscreen, screen, or Space transitions.
+
+## Download
+
+[View Quipu 0.6.5 on GitHub](https://github.com/draJiang/readspace-public/releases/tag/v0.6.5)
