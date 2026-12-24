@@ -8,6 +8,7 @@ import { notFound } from 'next/navigation'
 import { knowledge, type KnowledgeSection } from 'app/lib/knowledge'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from './ui/accordion'
 import { Button } from './ui/button'
+import { YouTubeEmbed } from './youtube-embed'
 import './knowledge.css'
 
 const sections = {
@@ -143,7 +144,7 @@ export async function KnowledgePage({
           )}
         </header>
         <div className="prose">
-          <Content />
+          <Content components={{ YouTube: YouTubeEmbed }} />
         </div>
         {(previous || next) && (
           <nav aria-label="Adjacent pages" className="mt-10 grid grid-cols-2 gap-3 border-t border-border pt-5">
