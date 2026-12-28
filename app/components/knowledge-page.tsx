@@ -1,3 +1,5 @@
+import type { StaticImageData } from 'next/image'
+import type { ImgHTMLAttributes } from 'react'
 import type { Node } from 'fumadocs-core/page-tree'
 import { findNeighbour } from 'fumadocs-core/page-tree'
 import type { TOCItemType } from 'fumadocs-core/toc'
@@ -153,6 +155,38 @@ function OnThisPage({
   )
 }
 
+function DocImage({
+  src,
+  alt,
+  width,
+  height,
+  blurDataURL: _blurDataURL,
+  blurWidth: _blurWidth,
+  blurHeight: _blurHeight,
+  ...rest
+}: Omit<ImgHTMLAttributes<HTMLImageElement>, 'src'> & {
+  src?: string | StaticImageData
+  blurDataURL?: string
+  blurWidth?: number
+  blurHeight?: number
+}) {
+  const resolvedSrc = typeof src === 'string' ? src : src?.src
+  if (!resolvedSrc) return null
+  const resolvedWidth = width ?? (typeof src === 'object' ? src.width : undefined)
+  const resolvedHeight = height ?? (typeof src === 'object' ? src.height : undefined)
+  return (
+    <img
+      {...rest}
+      src={resolvedSrc}
+      alt={alt ?? ''}
+      width={resolvedWidth}
+      height={resolvedHeight}
+      loading={rest.loading ?? 'lazy'}
+      decoding={rest.decoding ?? 'async'}
+    />
+  )
+}
+
 export async function KnowledgePage({
   section,
   slug,
@@ -211,7 +245,7 @@ export async function KnowledgePage({
           )}
         </header>
         <div className="prose">
-          <Content components={{ DocVideo }} />
+          <Content components={{ DocVideo, img: DocImage }} />
         </div>
         {(previous || next) && (
           <nav aria-label={labels.adjacentLabel} className="mt-10 grid grid-cols-2 gap-3 border-t border-border pt-5">
