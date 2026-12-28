@@ -1,0 +1,24 @@
+---
+title: Quipu 0.6.7
+description: December 28, 2026
+---
+
+## BOOX and device setup
+
+- Added live **BOOX screenshot capture** with a floating bottom-left popover supporting one-click clipboard copy, drag-to-board image card placement, and focus-aware auto-dismiss.
+- Added a one-click copyable AI setup prompt in **Settings → Connections** when `adb` is not yet installed on macOS.
+
+## Journal and navigation
+
+- Added direct **Journal** date navigation in `Cmd+O` using English or Chinese keywords (`today`, `tomorrow`, `昨天`, `明天`) and ISO dates (`YYYY-MM-DD`), while keeping matching notes visible and leaving blank days untouched on disk.
+- Simplified the `Cmd+O` search input, aligned the titlebar sidebar toggle with macOS traffic lights and sidebar navigation icons, and updated AI Chat Text card attachments to use the `T` icon.
+
+## Board and editor
+
+- Unified shared board engine, document typography, BlockNote extensions, preview/title/scroll handoff primitives, link-dot circular edge handles, and the edge floating toolbar with `@quipu/ui`.
+- Aligned connection label editing with canvas preview typography, height, and color borders (preventing CJK single-line wrap jumps), and preserved inner Groups when grouping an existing Group with additional cards.
+- Eliminated brief card height collapse on click for cards with reference chips or embeds, switched auto-height measurement to synchronous pre-paint updates to prevent Enter scroll jumps, aligned Image card handoff and 1px border inset for zero-flash transitions, and fixed continuous vertical guide lines on wrapped nested list items.
+
+## Download
+
+[View Quipu 0.6.7 on GitHub](https://github.com/draJiang/readspace-public/releases/tag/v0.6.7)
