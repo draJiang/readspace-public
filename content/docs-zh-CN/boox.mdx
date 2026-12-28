@@ -1,0 +1,81 @@
+---
+title: 连接 BOOX
+description: 通过数据线连接 BOOX，在电脑和墨水屏之间同步 EPUB 书籍、阅读进度与高亮。
+---
+
+连接 BOOX 后，你可以把 EPUB 书籍同步到 BOOX（NeoReader），在两台设备之间接续阅读，并把在 BOOX 上做的高亮自动导入 Quipu。
+
+整个过程都在本地完成，不经过云端。目前仅支持 **EPUB** 书籍。
+
+## 准备工作
+
+首次使用前，需要先完成三步准备：
+
+1. **在 Mac 上安装 `adb`**
+
+   打开终端，运行以下命令安装：
+
+   ```bash
+   brew install android-platform-tools
+   ```
+
+   （如果没有安装 Homebrew，也可以直接下载 [Android Platform-Tools](https://developer.android.com/tools/releases/platform-tools)。）
+
+2. **在 BOOX 上开启 USB 调试**
+
+   在 BOOX 的系统设置里打开**开发者选项**，并开启 **USB 调试**。
+
+3. **用数据线连接电脑**
+
+   用支持传输数据的 USB 线连接 BOOX 和 Mac。BOOX 屏幕弹出授权提示时，点击**允许**。
+
+## 连接 BOOX
+
+1. 在 Quipu 中按 `⌘,` 打开设置，点击左侧 **Connections**。
+2. 点击 **Scan** 扫描设备。
+3. 找到你的 BOOX 后，点击 **Connect**。
+
+绑定一次即可。之后拔掉数据线不会丢失连接记录，下次插线就能继续用。
+
+![在 Settings → Connections 中扫描并连接 BOOX](/media/docs/boox/boox-connect.png)
+
+## 同步书籍
+
+你可以按需要选择要同步的书，有两种方式：
+
+- **把 Quipu 里的书发到 BOOX**
+
+  在 **Library** 中打开某本 EPUB 的菜单，点击 **Sync to BOOX**。书会自动传到 BOOX 的 **存储 - Readspace** 文件夹。
+
+  > 传完后，**先在 BOOX 上打开一次这本书**，之后就能正常同步进度和高亮。
+
+![在 Library 中通过书籍菜单点击 Sync to BOOX](/media/docs/boox/boox-sync-library.png)
+
+- **把 BOOX 里的书导进 Quipu**
+
+  打开 **Settings → Connections**，在 **Media on BOOX** 中找到你想导入的书，点击 **Import to Quipu**。书籍、进度和已有高亮会一并导入，并自动开启同步。
+
+![在 Connections 的 Media on BOOX 列表中导入 BOOX 书籍](/media/docs/boox/boox-import-media.png)
+
+## 日常使用
+
+- **实时同步高亮**
+
+  保持数据线连接，在 Quipu 中打开已同步的书时，右上角会显示 `BOOX Live`。此时在 BOOX 上划线，高亮会自动同步到 Quipu，不用退出当前阅读页。
+
+![阅读页右上角显示 BOOX Live，划线后自动同步并弹出笔记框](/media/docs/boox/boox-live-reader.png)
+
+- **同步阅读进度**
+
+  在阅读器或阅读卡片的菜单中：
+  - 点击 **Update from BOOX**，再点顶部提示中的 **Go**，跳转到 BOOX 正在读的位置。
+  - 点击 **Continue on BOOX**，把当前位置发给 BOOX，并自动在 BOOX 上打开。
+
+![阅读菜单中的 Update from BOOX 与 Continue on BOOX](/media/docs/boox/boox-progress-menu.png)
+
+## 常见问题
+
+- **提示未找到 `adb`**：先按上方步骤在 Mac 上安装 `adb`，再重新点击 **Scan**。
+- **扫描不到 BOOX**：检查是否换成了纯充电线，确认 BOOX 已开 USB 调试并点了「允许」。
+- **高亮会写回 BOOX 吗？**：不会。高亮只从 BOOX 单向同步到 Quipu，你在 Quipu 里写的笔记也不会被覆盖。
+- **停止同步会删书吗？**：不会。点击 **Disconnect** 或停止同步，都不会删除 BOOX 上的书籍、进度或高亮。

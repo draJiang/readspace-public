@@ -242,7 +242,7 @@ body {
 }
 
 .prose img {
-  @apply max-w-full rounded-md;
+  @apply my-4 max-w-full rounded-xl border border-border;
 }
 
 .prose > :first-child {

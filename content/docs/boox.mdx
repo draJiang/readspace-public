@@ -1,0 +1,81 @@
+---
+title: Connect BOOX
+description: Connect your BOOX over USB to sync EPUB books, reading progress, and highlights locally with Quipu.
+---
+
+Connect your BOOX to sync EPUB books with NeoReader, pick up where you left off across both devices, and bring highlights made on your BOOX straight into Quipu.
+
+Everything happens locally over USB with no cloud service. Currently supports **EPUB** books only.
+
+## Before you start
+
+Complete three quick steps before your first connection:
+
+1. **Install `adb` on your Mac**
+
+   Open Terminal and run:
+
+   ```bash
+   brew install android-platform-tools
+   ```
+
+   If you don't use Homebrew, you can download [Android Platform-Tools](https://developer.android.com/tools/releases/platform-tools) directly.
+
+2. **Turn on USB debugging on your BOOX**
+
+   Open system settings on your BOOX, enable **Developer options**, and turn on **USB debugging**.
+
+3. **Connect with a USB cable**
+
+   Plug your BOOX into your Mac using a data-capable USB cable. When the BOOX prompts you to allow USB debugging, tap **Allow**.
+
+## Connect your BOOX
+
+1. Press `⌘,` in Quipu to open Settings, then select **Connections**.
+2. Click **Scan** to look for your device.
+3. Once your BOOX appears, click **Connect**.
+
+You only need to pair once. Unplugging the cable keeps your device saved—just plug it back in next time.
+
+![Scan and connect your BOOX in Settings → Connections](/media/docs/boox/boox-connect.png)
+
+## Sync books
+
+Choose which books to sync in either direction:
+
+- **Send a book from Quipu to BOOX**
+
+  In **Library**, open an EPUB's menu and choose **Sync to BOOX**. The file is copied to the **Storage - Readspace** folder on your BOOX.
+
+  > After sending a book, **open it once on your BOOX** in NeoReader so reading progress and highlights can sync.
+
+![Choose Sync to BOOX from a book's menu in Library](/media/docs/boox/boox-sync-library.png)
+
+- **Import a book from BOOX to Quipu**
+
+  Open **Settings → Connections**. Under **Media on BOOX**, find the book you want and click **Import to Quipu**. The book, its reading position, and existing highlights are imported together with sync enabled automatically.
+
+![Import existing EPUBs from Media on BOOX in Settings → Connections](/media/docs/boox/boox-import-media.png)
+
+## Everyday use
+
+- **Live highlight sync**
+
+  While your BOOX stays connected and a synced book is open in Quipu, you'll see **`BOOX Live`** in the top-right corner. Highlights you make on your BOOX appear in Quipu automatically—no need to exit the book on your BOOX.
+
+![BOOX Live badge in the reader with a synced highlight and note popover](/media/docs/boox/boox-live-reader.png)
+
+- **Sync reading progress**
+
+  Open the menu in the reader or reading card:
+  - Choose **Update from BOOX**, then click **Go** in the banner to jump to where you are on your BOOX.
+  - Choose **Continue on BOOX** to send your current spot to your BOOX and open it automatically in NeoReader.
+
+![Update from BOOX and Continue on BOOX in the reader menu](/media/docs/boox/boox-progress-menu.png)
+
+## Troubleshooting
+
+- **`adb` not found**: Install `adb` using the steps above, then click **Scan** again.
+- **No BOOX found**: Make sure you're using a data cable (not a charge-only cable), USB debugging is enabled, and you tapped **Allow** on your BOOX.
+- **Are highlights written back to BOOX?**: No. Highlights sync one-way from BOOX to Quipu, and notes you write in Quipu are never overwritten.
+- **Will stopping sync delete my books?**: No. Clicking **Disconnect** or stopping sync never deletes books, progress, or highlights on your BOOX.

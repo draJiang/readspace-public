@@ -1,0 +1,81 @@
+---
+title: 連接 BOOX
+description: 透過傳輸線連接 BOOX，在電腦與電子書閱讀器之間同步 EPUB 書籍、閱讀進度與重點標記。
+---
+
+連接 BOOX 後，你可以把 EPUB 書籍同步到 BOOX（NeoReader），在兩台裝置之間接續閱讀，並把在 BOOX 上做的重點標記自動匯入 Quipu。
+
+整個過程都在本機完成，不經過雲端。目前僅支援 **EPUB** 書籍。
+
+## 準備工作
+
+首次使用前，需要先完成三個步驟：
+
+1. **在 Mac 上安裝 `adb`**
+
+   開啟終端機，執行以下指令安裝：
+
+   ```bash
+   brew install android-platform-tools
+   ```
+
+   （如果沒有安裝 Homebrew，也可以直接下載 [Android Platform-Tools](https://developer.android.com/tools/releases/platform-tools)。）
+
+2. **在 BOOX 上開啟 USB 偵錯**
+
+   在 BOOX 的系統設定中開啟**開發人員選項**，並啟用 **USB 偵錯**。
+
+3. **用傳輸線連接電腦**
+
+   使用支援資料傳輸的 USB 線連接 BOOX 與 Mac。當 BOOX 螢幕跳出授權提示時，點擊**允許**。
+
+## 連接 BOOX
+
+1. 在 Quipu 中按 `⌘,` 開啟設定，點擊左側 **Connections**。
+2. 點擊 **Scan** 掃描裝置。
+3. 找到你的 BOOX 後，點擊 **Connect**。
+
+綁定一次即可。之後拔除傳輸線不會遺失連線紀錄，下次插線就能繼續使用。
+
+![在 Settings → Connections 中掃描並連接 BOOX](/media/docs/boox/boox-connect.png)
+
+## 同步書籍
+
+你可以依需求選擇要同步的書籍，有兩種方式：
+
+- **把 Quipu 裡的書傳到 BOOX**
+
+  在 **Library** 中開啟某本 EPUB 的選單，點擊 **Sync to BOOX**。書籍會自動傳送到 BOOX 的 **儲存空間 - Readspace** 資料夾。
+
+  > 傳完後，**先在 BOOX 上開啟一次這本書**，之後就能正常同步進度與重點標記。
+
+![在 Library 中透過書籍選單點擊 Sync to BOOX](/media/docs/boox/boox-sync-library.png)
+
+- **把 BOOX 裡的書匯入 Quipu**
+
+  開啟 **Settings → Connections**，在 **Media on BOOX** 中找到你想匯入的書，點擊 **Import to Quipu**。書籍、進度與既有的重點標記會一併匯入，並自動開啟同步。
+
+![在 Connections 的 Media on BOOX 清單中匯入 BOOX 書籍](/media/docs/boox/boox-import-media.png)
+
+## 日常使用
+
+- **即時同步重點標記**
+
+  保持傳輸線連接，在 Quipu 中開啟已同步的書時，右上角會顯示 `BOOX Live`。此時在 BOOX 上劃線標記，重點會自動同步到 Quipu，不需退出目前的閱讀頁面。
+
+![閱讀頁右上角顯示 BOOX Live，劃線後自動同步並彈出筆記框](/media/docs/boox/boox-live-reader.png)
+
+- **同步閱讀進度**
+
+  在閱讀器或閱讀卡片的選單中：
+  - 點擊 **Update from BOOX**，再點頂部提示中的 **Go**，跳轉到 BOOX 目前的閱讀位置。
+  - 點擊 **Continue on BOOX**，把目前位置傳給 BOOX，並自動在 BOOX 上開啟。
+
+![閱讀選單中的 Update from BOOX 與 Continue on BOOX](/media/docs/boox/boox-progress-menu.png)
+
+## 常見問題
+
+- **提示找不到 `adb`**：先依上方步驟在 Mac 上安裝 `adb`，再重新點擊 **Scan**。
+- **掃描不到 BOOX**：確認使用的是資料傳輸線（而非純充電線），且 BOOX 已開啟 USB 偵錯並點擊「允許」。
+- **重點標記會寫回 BOOX 嗎？**：不會。重點標記只從 BOOX 單向同步到 Quipu，你在 Quipu 裡寫的筆記也不會被覆蓋。
+- **停止同步會刪除書籍嗎？**：不會。點擊 **Disconnect** 或停止同步，都不會刪除 BOOX 上的書籍、進度或標記。
